@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Request Flow Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="search-section">
+        <input type="text" id="studentId" placeholder="Enter Student ID" />
+        <button onclick="searchStudent()">Search</button>
+        <div id="result"></div>
+    </div>
+
+    <div class="logs-section">
+        <div class="log-box" id="frontendLog">
+            <h3>Frontend</h3>
+            <div class="console"></div>
+        </div>
+        <div class="log-box" id="middlewareLog">
+            <h3>Middleware</h3>
+            <div class="console"></div>
+        </div>
+        <div class="log-box" id="backendLog">
+            <h3>Backend</h3>
+            <div class="console"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
