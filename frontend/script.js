@@ -25,8 +25,8 @@ async function searchStudent() {
     await sleep(800);
 
     try {
-        // Step 2: The actual network request
-        const response = await fetch(`http://localhost:5000/student/${id}`);
+        // Step 2: The actual network request (relative path for Render compatibility)
+        const response = await fetch(`/student/${id}`);
         const result = await response.json();
 
         // Step 3: Sequential playback of server-side logs
