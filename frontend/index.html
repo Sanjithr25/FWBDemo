@@ -1,32 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Request Flow Visualizer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-    <div class="search-section">
-        <input type="text" id="studentId" placeholder="Enter Student ID" />
-        <button onclick="searchStudent()">Search</button>
-        <div id="result"></div>
-    </div>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>Frontend Middleware and Backend Visualizer</h1>
+            </div>
+            <p class="subtitle">A real-time trace of the request-response lifecycle across the stack</p>
+        </header>
 
-    <div class="logs-section">
-        <div class="log-box" id="frontendLog">
-            <h3>Frontend</h3>
-            <div class="console"></div>
-        </div>
-        <div class="log-box" id="middlewareLog">
-            <h3>Middleware</h3>
-            <div class="console"></div>
-        </div>
-        <div class="log-box" id="backendLog">
-            <h3>Backend</h3>
-            <div class="console"></div>
-        </div>
+        <main>
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="studentId" placeholder="Enter Student ID (e.g., 101)" autocomplete="off" />
+                    <button onclick="searchStudent()">
+                        <span>Trace Request</span>
+                    </button>
+                </div>
+                <!-- Output Board -->
+                <div class="output-board" id="result">
+                    <div class="placeholder-text">Enter an ID to begin the visual trace...</div>
+                </div>
+            </div>
+
+            <div class="logs-section">
+                <!-- Frontend Log -->
+                <div class="log-card" id="frontendLog">
+                    <div class="card-header">
+                        <div class="status-dot"></div>
+                        <h3>Frontend</h3>
+                    </div>
+                    <div class="console-window">
+                        <div class="console-content"></div>
+                    </div>
+                </div>
+
+                <!-- Middleware Log -->
+                <div class="log-card" id="middlewareLog">
+                    <div class="card-header">
+                        <div class="status-dot"></div>
+                        <h3>Middleware</h3>
+                    </div>
+                    <div class="console-window">
+                        <div class="console-content"></div>
+                    </div>
+                </div>
+
+                <!-- Backend Log -->
+                <div class="log-card" id="backendLog">
+                    <div class="card-header">
+                        <div class="status-dot"></div>
+                        <h3>Backend</h3>
+                    </div>
+                    <div class="console-window">
+                        <div class="console-content"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
     </div>
 
     <script src="script.js"></script>
